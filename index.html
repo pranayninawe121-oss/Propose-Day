@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposal Day 💍</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@300;500&display=swap');
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at top, #140006, #000);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Montserrat', sans-serif;
+    color: #ffe6ea;
+    transition: background 1.5s ease;
+}
+
+/* Lock Screen */
+.lock {
+    text-align: center;
+    animation: fadeIn 1.2s ease;
+}
+
+.time {
+    font-size: 64px;
+    font-weight: 300;
+}
+
+.date {
+    font-size: 16px;
+    margin-bottom: 30px;
+    color: #f3b6c2;
+}
+
+.unlock {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+/* Card */
+.card {
+    display: none;
+    background: rgba(20,0,6,0.7);
+    border: 1px solid rgba(255,215,0,0.35);
+    backdrop-filter: blur(10px);
+    width: 92%;
+    max-width: 440px;
+    padding: 34px;
+    border-radius: 28px;
+    text-align: center;
+    box-shadow: 0 35px 80px rgba(0,0,0,0.85);
+    animation: fadeIn 1s ease;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    color: #ffd1dc;
+}
+
+.step-icon {
+    font-size: 64px;
+    margin-bottom: 12px;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+/* Buttons + haptic tap */
+button {
+    margin-top: 22px;
+    padding: 12px 28px;
+    border-radius: 40px;
+    border: 1px solid #ffd1dc;
+    background: transparent;
+    color: #ffd1dc;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+button:active {
+    transform: scale(0.96);
+    box-shadow: 0 0 12px rgba(255,209,220,0.8);
+}
+
+/* Proposal */
+.ring {
+    font-size: 90px;
+    margin: 20px 0;
+    animation: pulse 1.4s infinite;
+    cursor: pointer;
+}
+
+.ring:active {
+    transform: scale(0.92);
+}
+
+/* Confetti */
+.confetti {
+    position: absolute;
+    top: -10px;
+    font-size: 20px;
+    animation: fall 3s linear infinite;
+}
+
+/* Visual sound wave */
+.wave {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255,209,220,0.6);
+    border-radius: 50%;
+    animation: wave 1.2s ease-out forwards;
+}
+
+@keyframes wave {
+    to {
+        width: 300px;
+        height: 300px;
+        opacity: 0;
+    }
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="lock" id="lock">
+    <div class="time" id="clock"></div>
+    <div class="date">Proposal Day 💍</div>
+    <div class="unlock">tap to unlock</div>
+</div>
+
+<div class="card" id="game">
+    <h1>Hi Neha ❤️</h1>
+    <p>Today is not just another day.<br>It’s Proposal Day.</p>
+    <button onclick="nextStep()">Continue</button>
+</div>
+
+<script>
+/* Clock */
+function updateClock() {
+    const now = new Date();
+    document.getElementById("clock").innerText =
+        now.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+document.getElementById("lock").onclick = (e) => {
+    visualSound(e);
+    document.getElementById("lock").style.display = "none";
+    document.getElementById("game").style.display = "block";
+};
+
+const steps = [
+    { icon: "💖", text: "Loving you has been my favorite journey." },
+    { icon: "🌹", text: "Every ordinary day felt special because of you." },
+    { icon: "✨", text: "So today, I want to ask you something from my heart." }
+];
+
+let step = 0;
+
+function nextStep(e) {
+    const game = document.getElementById("game");
+    if (step < steps.length) {
+        game.innerHTML = `
+            <div class="step-icon">${steps[step].icon}</div>
+            <p>${steps[step].text}</p>
+            <button onclick="nextStep(event)">Continue</button>
+        `;
+        step++;
+    } else {
+        game.innerHTML = `
+            <div class="ring">💍</div>
+            <p><b>Neha, will you walk through life with me?</b></p>
+            <div class="yes-buttons">
+                <button onclick="yes(event)">YES 💍</button>
+                <button onclick="yes(event)">YES 💖</button>
+            </div>
+            <p style="margin-top:16px;font-style:italic;">From Pranay 😉</p>
+        `;
+    }
+}
+
+/* Confetti + Transition + New Message */
+function yes(e) {
+    visualSound(e);
+
+    document.body.style.background =
+      "radial-gradient(circle at top, #ffb3c6, #7a1020)";
+
+    for (let i = 0; i < 160; i++) {
+        const c = document.createElement("div");
+        c.className = "confetti";
+        c.innerHTML = Math.random() > 0.5 ? "❤️" : "💍";
+        c.style.left = Math.random()*100 + "vw";
+        c.style.animationDuration = (Math.random()*2 + 2) + "s";
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 3000);
+    }
+
+    setTimeout(() => {
+        document.getElementById("game").innerHTML = `
+            <h1>This is our forever 💍</h1>
+            <p>I choose you. Always.</p>
+            <p style="margin-top:16px;font-style:italic;">From Pranay ❤️</p>
+        `;
+    }, 600);
+}
+
+/* Visual sound wave */
+function visualSound(e) {
+    const wave = document.createElement("div");
+    wave.className = "wave";
+    wave.style.left = (e.clientX || window.innerWidth/2) + "px";
+    wave.style.top = (e.clientY || window.innerHeight/2) + "px";
+    document.body.appendChild(wave);
+    setTimeout(() => wave.remove(), 1200);
+}
+</script>
+
+</body>
+</html>
